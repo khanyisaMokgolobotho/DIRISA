@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dirisa-backend"
+version = "0.1.0"
+description = "FastAPI backend for DIRISA wiki ingestion and chat."
+requires-python = ">=3.11"
+dependencies = [
+    "beautifulsoup4>=4.12,<5.0",
+    "fastapi>=0.115,<1.0",
+    "httpx>=0.28,<0.29",
+    "pydantic-settings>=2.6,<3.0",
+    "requests>=2.32,<3.0",
+    "uvicorn[standard]>=0.34,<0.35",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3,<9.0",
+]
+scraping = [
+    "selenium>=4.29,<5.0",
+    "webdriver-manager>=4.0,<5.0",
+]
+ml = [
+    "faiss-cpu>=1.10,<2.0",
+    "numpy>=2.2,<3.0",
+    "sentence-transformers>=3.4,<4.0",
+]
+pdf = [
+    "pdfplumber>=0.11,<0.12",
+]
+ollama = [
+    "ollama>=0.4,<0.5",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-p no:cacheprovider"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
